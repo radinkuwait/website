@@ -423,8 +423,42 @@
       </article>
 
       <!-- Note: The uploaded file cut off at slide-3 below. Paste slide-3 through </html> from your file here -->
-      <article class="slide slide-3" style="--photo:url(assets/img_5.jpeg)">
-        <!-- ... -->
+    <article class="slide slide-3" style="--photo:url(assets/img_5.jpeg)">
+        <div class="hero-copy">
+          <span class="eyebrow">SAFETY &amp; GARDEN</span>
+          <div class="collection-script">Protection and outdoor essentials.</div>
+          <h1>Built to last outdoors.</h1>
+          <p>Industrial safety gear and durable garden equipment.</p>
+          <a class="btn" href="#products">Discover our range ↗</a>
+        </div>
+      </article>
+
+      <div class="hero-controls">
+        <button type="button" onclick="prevSlide()" aria-label="Previous slide">‹</button>
+        <div class="dots">
+          <button type="button" class="active" onclick="showSlide(0)" aria-label="Slide 1"></button>
+          <button type="button" onclick="showSlide(1)" aria-label="Slide 2"></button>
+          <button type="button" onclick="showSlide(2)" aria-label="Slide 3"></button>
+          <button type="button" onclick="showSlide(3)" aria-label="Slide 4"></button>
+        </div>
+        <button type="button" onclick="nextSlide()" aria-label="Next slide">›</button>
+      </div>
+    </section>
+
+    <div class="categorynav">
+      <button type="button" class="active" onclick="showSlide(0)">
+        <span>01 / COLLECTION</span>Plumbing &amp; Sanitary <b>↗</b>
+      </button>
+      <button type="button" onclick="showSlide(1)">
+        <span>02 / COLLECTION</span>Electrical &amp; Cables <b>↗</b>
+      </button>
+      <button type="button" class="active" onclick="showSlide(2)">
+        <span>03 / COLLECTION</span>Hardware &amp; Tools <b>↗</b>
+      </button>
+      <button type="button" onclick="showSlide(3)">
+        <span>04 / COLLECTION</span>Safety &amp; Garden <b>↗</b>
+      </button>
+    </div>
       </article>
     </section>
   </main>
