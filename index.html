@@ -428,6 +428,63 @@
       </article>
     </section>
   </main>
+<script>
+  // 1. INTRO SPLASH SCREEN & SKIP BUTTON
+  function finishIntro() {
+    const intro = document.getElementById('radin-intro');
+    if (!intro || intro.classList.contains('done')) return;
+    
+    // Triggers the CSS fade-out (.done { opacity: 0; visibility: hidden; })
+    intro.classList.add('done');
+    
+    // Completely removes the overlay after the 0.65s CSS transition finishes
+    setTimeout(() => {
+      intro.style.display = 'none';
+    }, 700);
+  }
 
+  // Automatically close the intro after 3.2 seconds (once SVG draw + Welcome fade-in finish)
+  window.addEventListener('load', () => {
+    setTimeout(finishIntro, 3200);
+  });
+
+  // Fallback: If an image takes too long to load, still close the intro after 4 seconds
+  setTimeout(finishIntro, 4000);
+
+
+  // 2. HERO SLIDER FUNCTIONALITY (For your slides & category buttons)
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero .slide');
+  const dots = document.querySelectorAll('.dots button');
+  const catButtons = document.querySelectorAll('.categorynav button');
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentSlide);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+    catButtons.forEach((btn, i) => {
+      btn.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+
+  // Auto-advance hero slides every 6 seconds
+  if (slides.length > 1) {
+    setInterval(nextSlide, 6000);
+  }
+</script>
 </body>
 </html>
